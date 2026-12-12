@@ -28,6 +28,18 @@ function gtag_report_conversion(url) {
   return false;
 }
 </script>
+<!-- Event snippet for clique ligar site conversion: conta cada clique em qualquer botão "Ligar" (tel:) -->
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if (!link || typeof gtag !== 'function') return;
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18260403973/z_0FCJ7FkssdEIXOnoNE',
+      'value': 1.0,
+      'currency': 'BRL'
+  });
+});
+</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
